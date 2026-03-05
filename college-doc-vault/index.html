@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Doc Vault</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="chip">Student Life Organizer</p>
+          <h1>Campus Doc Vault</h1>
+          <p class="subtitle">No more panic before deadlines. Track every college document in one place.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="seedBtn" class="ghost">Load Sample Set</button>
+          <button id="exportBtn" class="ghost">Export Backup</button>
+          <label class="import-btn ghost" for="importInput">Import Backup</label>
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <h2>Completion</h2>
+          <p id="completionValue">0%</p>
+          <div class="bar"><span id="completionBar"></span></div>
+        </article>
+        <article class="stat-card">
+          <h2>Pending</h2>
+          <p id="pendingValue">0</p>
+          <small>Missing + In Progress + Submitted</small>
+        </article>
+        <article class="stat-card">
+          <h2>Urgent (7 days)</h2>
+          <p id="urgentValue">0</p>
+          <small>Items due soon</small>
+        </article>
+        <article class="stat-card">
+          <h2>Tension Meter</h2>
+          <p id="tensionValue">Calm</p>
+          <small id="tensionHint">Great control</small>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Add Document</h2>
+        <form id="docForm" class="grid-form">
+          <label>
+            Document Name
+            <input id="docName" type="text" required maxlength="80" placeholder="Bonafide Certificate" />
+          </label>
+          <label>
+            Type
+            <select id="docType" required>
+              <option value="Admission">Admission</option>
+              <option value="Exam">Exam</option>
+              <option value="Scholarship">Scholarship</option>
+              <option value="Hostel">Hostel</option>
+              <option value="Placement">Placement</option>
+              <option value="Identity">Identity</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="docStatus" required>
+              <option value="Missing">Missing</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Approved">Approved</option>
+            </select>
+          </label>
+          <label>
+            Priority
+            <select id="docPriority" required>
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+          <label>
+            Due Date
+            <input id="docDueDate" type="date" required />
+          </label>
+          <label>
+            Link (Optional)
+            <input id="docLink" type="url" placeholder="https://portal.college.edu/form" />
+          </label>
+          <label class="full">
+            Notes
+            <textarea id="docNotes" rows="2" maxlength="180" placeholder="Where to submit, office room, required photocopies..."></textarea>
+          </label>
+          <button id="submitBtn" type="submit">Save Document</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="tools">
+          <h2>My Documents</h2>
+          <input id="searchInput" type="search" placeholder="Search by name or note" />
+          <select id="filterStatus">
+            <option value="All">All Statuses</option>
+            <option value="Missing">Missing</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Approved">Approved</option>
+          </select>
+          <select id="sortBy">
+            <option value="dueSoon">Sort: Due Soon</option>
+            <option value="priority">Sort: Priority</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+        </div>
+
+        <div id="docList" class="doc-list"></div>
+        <p id="emptyState" class="empty">No documents added yet.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

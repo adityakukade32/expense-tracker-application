@@ -1,0 +1,291 @@
+:root {
+  --bg: #eef3f8;
+  --panel: #ffffff;
+  --ink: #102a43;
+  --muted: #52606d;
+  --line: #d9e2ec;
+  --accent: #007f5f;
+  --accent-soft: #d7f0e8;
+  --danger: #b42318;
+  --warn: #b54708;
+  --ok: #157347;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 400px at 95% -10%, #dbf4ff 0%, transparent 50%),
+    radial-gradient(800px 300px at -10% 100%, #d9ffe8 0%, transparent 45%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #065f46;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.import-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.stat-card,
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(14, 30, 37, 0.08);
+}
+
+.stat-card {
+  padding: 12px;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.stat-card p {
+  margin: 8px 0 2px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.stat-card small {
+  color: var(--muted);
+}
+
+.bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #ecf1f7;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00a896, #028090);
+  transition: width 250ms ease;
+}
+
+.panel {
+  padding: 14px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+label.full {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+button[type="submit"] {
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tools {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr repeat(3, minmax(160px, auto));
+  align-items: end;
+}
+
+.tools h2 {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.doc-list {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.doc-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fbfdff;
+}
+
+.doc-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.doc-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.meta,
+.note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.status-Missing {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.status-In\ Progress {
+  background: #fff4d6;
+  color: #8a4b00;
+}
+
+.status-Submitted {
+  background: #e0ecff;
+  color: #1d4ed8;
+}
+
+.status-Approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.row-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.row-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #344054;
+  color: #fff;
+}
+
+.delete-btn {
+  background: #c4320a;
+  color: #fff;
+}
+
+.empty {
+  display: none;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .app {
+    padding: 12px;
+  }
+
+  .tools {
+    grid-template-columns: 1fr;
+  }
+}
